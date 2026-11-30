@@ -1,8 +1,8 @@
-# PoultryGuard AI: project page
+# C-Inspect AI: project page
 
-A small, static, mobile-first website for the poster **"PoultryGuard AI: AI-assisted post-mortem inspection of broiler carcasses for food safety"**, presented at the Digital Animal Health and Production Challenge 2026 (ICT4Health Closing Workshop, 9 December 2026, Hanoi). Visitors reach it by scanning the QR code on the poster.
+A small, static, mobile-first website for the poster **"C-Inspect AI: AI-assisted post-mortem inspection of broiler carcasses for food safety"**, presented at the Digital Animal Health and Production Challenge 2026 (ICT4Health Closing Workshop, 9 December 2026, Hanoi). Visitors reach it by scanning the QR code on the poster.
 
-PoultryGuard AI is a **concept-stage** proposal. No data has been collected and no model has been trained yet; the page describes the planned system only.
+C-Inspect AI is a **concept-stage** proposal. No data has been collected and no model has been trained yet; the page describes the planned system only.
 
 ## Folder structure
 

@@ -1,4 +1,4 @@
-"""PoultryGuard AI: one-command deploy to GitHub Pages.
+"""C-Inspect AI: one-command deploy to GitHub Pages.
 
 Run from anywhere inside the project:
     python3 scripts/deploy.py   (Windows: python scripts/deploy.py)
@@ -119,7 +119,7 @@ def main():
     run(["git", "add", "-A"])
     if run(["git", "diff", "--cached", "--quiet"], quiet=True)[0] != 0:
         has_head = run(["git", "rev-parse", "--verify", "HEAD"], quiet=True)[0] == 0
-        msg = "Update content" if has_head else "PoultryGuard AI project page"
+        msg = "Update content" if has_head else "C-Inspect AI project page"
         if run(["git", "commit", "-m", msg])[0] != 0:
             stop("git commit thất bại (xem lỗi ở trên).")
     else:

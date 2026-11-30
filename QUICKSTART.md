@@ -1,4 +1,4 @@
-# QUICKSTART: Đưa trang PoultryGuard AI lên GitHub Pages
+# QUICKSTART: Đưa trang C-Inspect AI lên GitHub Pages
 
 ## Chỉ cần MỘT dòng lệnh
 
@@ -47,7 +47,7 @@ Sơ đồ ở mục **Technical Framework** có 6 ô ảnh thật. Hai ô vết 
 | Tên file | Ô hiển thị |
 |---|---|
 | `bruising.jpg` | Model 1: Bruising (breast), **đã có** ảnh thân thịt gà tây (CC BY 4.0) |
-| `fecal.jpg` | Model 1: Fecal contamination (nhiễm phân) |
+| `fecal.jpg` | Model 1: Fecal contamination, **đã có** ảnh thí nghiệm (Sensors 2019, CC BY 4.0) |
 | `bile.jpg` | Model 1: Bile contamination (nhiễm mật) |
 | `bruising-leg.jpg` | Model 1: Bruising (leg), **đã có** ảnh thân thịt gà tây (CC BY 4.0) |
 | `carcass-normal.jpg` | Model 2: Normal colour (thân thịt màu bình thường) |

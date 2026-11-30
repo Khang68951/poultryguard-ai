@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PoultryGuard AI: AI-assisted post-mortem inspection of broiler carcasses</title>
-  <meta name="description" content="PoultryGuard AI is a proposed, concept-stage system combining line-mounted cameras and deep learning to support veterinary post-mortem inspection of broiler carcasses for food safety.">
+  <title>C-Inspect AI: Real-time broiler carcass inspection and veterinary decision support</title>
+  <meta name="description" content="C-Inspect AI is a proposed, concept-stage system combining line-mounted cameras and deep learning to support veterinary post-mortem inspection of broiler carcasses for food safety.">
   <meta name="theme-color" content="#8B1E14">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PoultryGuard AI">
-  <meta property="og:description" content="A proposed AI-assisted post-mortem inspection concept for broiler carcasses: AI supports, the inspector decides.">
+  <meta property="og:title" content="C-Inspect AI">
+  <meta property="og:description" content="Real-time broiler carcass inspection and veterinary decision support (concept stage): AI supports, the inspector decides.">
   <meta property="og:image" content="https://Khang68951.github.io/poultryguard-ai/assets/PoultryGuard_workflow.png">
   <meta property="og:url" content="https://Khang68951.github.io/poultryguard-ai/">
   <link rel="stylesheet" href="styles.css">
@@ -19,8 +19,8 @@
   <header class="site-header" id="top">
     <div class="wrap">
       <p class="eyebrow">Digital Animal Health and Production Challenge 2026</p>
-      <h1>PoultryGuard AI</h1>
-      <p class="subtitle">AI-assisted post-mortem inspection of broiler carcasses for food safety</p>
+      <h1>C-Inspect AI</h1>
+      <p class="subtitle">Real-Time Broiler Carcass Inspection and Veterinary Decision Support</p>
       <p class="stage-badge">Concept stage: proposed system</p>
     </div>
   </header>
@@ -41,7 +41,7 @@
     <!-- ============ 1. PROJECT SUMMARY ============ -->
     <section id="summary" class="card" aria-labelledby="summary-title">
       <h2 id="summary-title">Project Summary</h2>
-      <p>PoultryGuard AI is a proposed system that combines line-mounted cameras with two deep learning models to support real-time post-mortem inspection of broiler carcasses. It is designed to help veterinary inspectors detect visible contamination and gross lesions more consistently, while keeping the final decision in human hands and creating digital inspection records.</p>
+      <p>C-Inspect AI is designed to integrate line-mounted cameras and two deep learning models for real-time post-mortem inspection of broiler carcasses. It is intended to help veterinary inspectors detect visible contamination and gross lesions more consistently, while keeping the final decision in human hands and creating digital inspection records.</p>
 
       <h3>The problem</h3>
       <ul class="problem-list">
@@ -54,7 +54,7 @@
     <!-- ============ 1b. ON THE SLAUGHTER LINE (real reference photos) ============ -->
     <section id="line" class="card" aria-labelledby="line-title">
       <h2 id="line-title">Where inspection happens</h2>
-      <p>Post-mortem inspection is carried out while carcasses move continuously along the slaughter line, leaving inspectors very little time for each bird. PoultryGuard AI proposes line-mounted cameras at the inspection stage, so that every carcass is imaged before the inspector decides whether it passes, is trimmed or is condemned.</p>
+      <p>Post-mortem inspection is carried out while carcasses move continuously along the slaughter line, leaving inspectors very little time for each bird. C-Inspect AI proposes line-mounted cameras at the inspection stage, so that every carcass is imaged before the inspector decides whether it passes, is trimmed or is condemned.</p>
 
       <div class="line-gallery">
         <figure class="line-photo">
@@ -74,7 +74,7 @@
           <figcaption><span class="line-num">4</span> After chilling</figcaption>
         </figure>
       </div>
-      <p class="photo-note">Reference photos from a commercial broiler slaughter line in Vietnam (people and company names removed). They are not PoultryGuard AI data and contain no AI annotations.</p>
+      <p class="photo-note">Reference photos from a commercial broiler slaughter line in Vietnam (people and company names removed). They are not C-Inspect AI data and contain no AI annotations.</p>
 
       <!--
         OPTIONAL, LATER: real photos of lesions removed on the line.
@@ -89,7 +89,7 @@
         </figure>
         <figure class="line-photo">
           <img src="assets/photos/lesion-fecal.jpg" alt="Broiler carcass with visible fecal contamination." loading="lazy">
-          <figcaption>Fecal contamination</figcaption>
+          <figcaption>Fecal contamination <em>(experimental)</em></figcaption>
         </figure>
       </div>
       <p class="photo-note">Photo source: ...</p>
@@ -131,18 +131,17 @@
               <figcaption>Bruising (leg)</figcaption>
             </figure>
             <figure class="slot">
-              <img src="assets/photos/lesions/fecal.jpg" alt="Real photo of fecal contamination on a broiler carcass." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
-              <figcaption>Fecal contamination</figcaption>
+              <img src="assets/photos/lesions/fecal.jpg" alt="Chicken carcass breast with four experimentally applied fecal spots, each circled." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
+              <figcaption>Fecal contamination <em>(experimental)</em></figcaption>
             </figure>
             <figure class="slot">
               <img src="assets/photos/lesions/bile.jpg" alt="Real photo of bile contamination on a broiler carcass." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
               <figcaption>Bile contamination</figcaption>
             </figure>
             </div>
-            <p>An object detection model localizes (bounding boxes) and classifies visible defects.</p>
             <ul>
-              <li><strong>Food safety:</strong> fecal, bile and ingesta contamination.</li>
-              <li><strong>Gross lesions:</strong> bruising, hemorrhage, dermatitis, abnormal discoloration.</li>
+              <li>Detects and localizes visible contamination (feces, bile, ingesta).</li>
+              <li>Classifies gross lesions (bruising, hemorrhage, dermatitis).</li>
             </ul>
           </div>
 
@@ -158,7 +157,7 @@
               <figcaption>Abnormal colour</figcaption>
             </figure>
             </div>
-            <p>A classification model evaluates the whole carcass for general signs such as skin pallor or abnormal coloration.</p>
+            <p>Evaluates the entire carcass for abnormal skin coloration.</p>
           </div>
         </div>
 
@@ -166,8 +165,8 @@
 
         <div class="flow-decide">
           <div class="flow-step">
-            <div class="flow-head"><span class="flow-num">4</span><h3>AI Decision Support</h3></div>
-            <p>Outputs of both models are combined into a suggested decision:</p>
+            <div class="flow-head"><span class="flow-num">4</span><h3>Veterinary Decision Support</h3></div>
+            <p>Suggests inspection outcomes:</p>
             <ul class="chips" aria-label="Possible suggested decisions">
               <li class="chip chip-pass">&#10003; PASS</li>
               <li class="chip chip-trim">&#9986; TRIM</li>
@@ -180,15 +179,15 @@
               <svg viewBox="0 0 48 48" width="44" height="44"><circle cx="20" cy="15" r="8" fill="none" stroke="#3b2f2a" stroke-width="3"/><path d="M5 40c2-9 9-13 15-13s10 2 13 6" fill="none" stroke="#3b2f2a" stroke-width="3" stroke-linecap="round"/><path d="M30 36l5 5 10-11" fill="none" stroke="#2e7d6b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <svg viewBox="0 0 48 48" width="44" height="44"><ellipse cx="24" cy="11" rx="14" ry="5" fill="none" stroke="#3b2f2a" stroke-width="3"/><path d="M10 11v26c0 3 6 5 14 5s14-2 14-5V11M10 20c0 3 6 5 14 5s14-2 14-5M10 29c0 3 6 5 14 5s14-2 14-5" fill="none" stroke="#3b2f2a" stroke-width="3"/></svg>
             </div>
-            <p>Inspectors confirm or override every suggestion (human-in-the-loop). Results are stored digitally and are traceable by batch and farm of origin.</p>
+            <p>Provides alerts for veterinary verification: inspectors confirm or override every suggestion (human-in-the-loop). Inspection results are recorded digitally.</p>
           </div>
         </div>
       </div>
 
-      <p class="photo-note">Line photo: reference photo from a commercial broiler slaughter line in Vietnam (people and company names removed). Bruise photos: <strong>turkey</strong> carcasses, cropped and manually annotated by the PoultryGuard AI team (circles are not AI output), from Raederscheidt, L., Kaufmann, F., Spindler, B., Kemper, N., &amp; Andersson, R. (2024), <em>Frontiers in Animal Science</em>, <a href="https://doi.org/10.3389/fanim.2024.1451488">https://doi.org/10.3389/fanim.2024.1451488</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="assets/PoultryGuard_workflow.png">Poster version of the workflow (illustration)</a>.</p>
+      <p class="photo-note">Line photo: reference photo from a commercial broiler slaughter line in Vietnam (people and company names removed). Bruise photos: <strong>turkey</strong> carcasses, cropped and manually annotated by the C-Inspect AI team (circles are not AI output), from Raederscheidt, L., Kaufmann, F., Spindler, B., Kemper, N., &amp; Andersson, R. (2024), <em>Frontiers in Animal Science</em>, <a href="https://doi.org/10.3389/fanim.2024.1451488">https://doi.org/10.3389/fanim.2024.1451488</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Fecal photo: chicken carcass with fecal material applied in a laboratory experiment, cropped and manually annotated, from Seo, Y., Lee, H., Mo, C., Kim, M. S., Baek, I., Lee, J., &amp; Cho, B.-K. (2019), <em>Sensors, 19</em>(16), 3483, <a href="https://doi.org/10.3390/s19163483">https://doi.org/10.3390/s19163483</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="assets/PoultryGuard_workflow.png">Poster version of the workflow (illustration)</a>.</p>
 
       <aside class="callout" aria-label="Key principle">
-        <p><strong>AI supports, the inspector decides.</strong> PoultryGuard AI is a decision-support tool, not a replacement for veterinary inspection.</p>
+        <p><strong>AI supports, the inspector decides.</strong> C-Inspect AI is a decision-support tool, not a replacement for veterinary inspection.</p>
       </aside>
     </section>
 
@@ -223,13 +222,17 @@
       </div>
 
       <div class="roadmap-side">
-      <h3>Scalability &amp; Country Relevance</h3>
+      <h3>Scalability</h3>
       <ul class="check-list">
         <li>Adaptable to different slaughterhouse scales.</li>
-        <li>Expandable to other species and to welfare assessment.</li>
-        <li>Addresses inspection gaps in Vietnamese slaughterhouses, particularly small-scale facilities.</li>
-        <li>Improves veterinary inspection efficiency and consistency.</li>
-        <li>Strengthens food safety, One Health surveillance and digital transformation.</li>
+        <li>Expandable to other species and welfare assessment.</li>
+        <li>Enhanced AI detection and risk assessment.</li>
+      </ul>
+      <h3>Country Relevance</h3>
+      <ul class="check-list">
+        <li>Addressing inspection gaps in Vietnamese slaughterhouses, particularly small-scale facilities.</li>
+        <li>Improving veterinary inspection efficiency and consistency.</li>
+        <li>Strengthening food safety, One Health surveillance, and digital transformation.</li>
       </ul>
       </div>
       </div>
@@ -262,11 +265,13 @@
       <h2 id="contact-title">Team &amp; Contact</h2>
       <dl class="contact">
         <dt>Authors</dt>
-        <dd>Pham Ngoc Anh, Bui Hoang Nguyen Khang</dd>
+        <dd>Pham Ngoc Anh, Bui Hoang Nguyen Khang, Le Thanh Hien</dd>
         <dt>Email</dt>
         <dd><a href="mailto:phamngocanh006.work@gmail.com">phamngocanh006.work@gmail.com</a></dd>
+        <dt>Partner</dt>
+        <dd>Ho Chi Minh City Sub-Department of Animal Husbandry and Veterinary Services</dd>
       </dl>
-      <p>We welcome collaboration with slaughterhouses, veterinary authorities and research partners interested in piloting PoultryGuard AI.</p>
+      <p>We welcome collaboration with slaughterhouses, veterinary authorities and research partners interested in piloting C-Inspect AI.</p>
 
       <!--
         OPTIONAL: "Interested in collaborating?" button.
@@ -282,8 +287,8 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>Presented at the ICT4Health Closing Workshop · 9 December 2026 · Melia Hanoi Hotel, Hanoi</p>
-      <p class="muted">Concept-stage project. Illustrations are conceptual.</p>
+      <p>C-Inspect AI · Digital Animal Health and Production Challenge 2026</p>
+      <p class="muted">Concept-stage project. The AI system is proposed and not yet built.</p>
     </div>
   </footer>
 </body>
