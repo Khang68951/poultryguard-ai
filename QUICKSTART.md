@@ -42,14 +42,14 @@ Sửa `index.html`, rồi **chạy lại đúng dòng lệnh ở trên**. Lệnh
 
 ## Thêm ảnh bệnh tích thật vào sơ đồ workflow
 
-Sơ đồ ở mục **Technical Framework** có 6 ô chờ ảnh thật. Chỉ cần chép ảnh (định dạng **.jpg**) vào thư mục `assets/photos/lesions/` với **đúng tên file** dưới đây, không phải sửa code:
+Sơ đồ ở mục **Technical Framework** có 6 ô ảnh thật. Hai ô vết bầm đã có ảnh; muốn thay bằng ảnh gà thịt thì chép đè file cùng tên (nhớ sửa dòng ghi nguồn dưới sơ đồ trong `index.html`). Chỉ cần chép ảnh (định dạng **.jpg**) vào thư mục `assets/photos/lesions/` với **đúng tên file** dưới đây, không phải sửa code:
 
 | Tên file | Ô hiển thị |
 |---|---|
-| `bruising.jpg` | Model 1: Bruising (bầm dập) |
+| `bruising.jpg` | Model 1: Bruising (breast), **đã có** ảnh thân thịt gà tây (CC BY 4.0) |
 | `fecal.jpg` | Model 1: Fecal contamination (nhiễm phân) |
 | `bile.jpg` | Model 1: Bile contamination (nhiễm mật) |
-| `hemorrhage.jpg` | Model 1: Hemorrhage (xuất huyết) |
+| `bruising-leg.jpg` | Model 1: Bruising (leg), **đã có** ảnh thân thịt gà tây (CC BY 4.0) |
 | `carcass-normal.jpg` | Model 2: Normal colour (thân thịt màu bình thường) |
 | `carcass-abnormal.jpg` | Model 2: Abnormal colour (thân thịt màu bất thường) |
 

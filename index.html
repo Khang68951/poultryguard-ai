@@ -103,7 +103,7 @@
       <p class="flow-intro">How the proposed system is designed to work on the line. Photos are real; the AI steps describe planned functions, not existing results.</p>
 
       <!-- Real lesion photos: put files with EXACTLY these names in assets/photos/lesions/
-           (bruising.jpg, fecal.jpg, bile.jpg, hemorrhage.jpg, carcass-normal.jpg, carcass-abnormal.jpg).
+           (bruising.jpg, bruising-leg.jpg, fecal.jpg, bile.jpg, carcass-normal.jpg, carcass-abnormal.jpg).
            A missing file shows a "Real photo to be added" tile automatically. -->
       <div class="flow">
 
@@ -123,8 +123,12 @@
             <div class="flow-head"><span class="flow-num">2</span><h3>Model 1: Lesion-level detection</h3></div>
             <div class="slots">
             <figure class="slot">
-              <img src="assets/photos/lesions/bruising.jpg" alt="Real photo of bruising on a broiler carcass." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
-              <figcaption>Bruising</figcaption>
+              <img src="assets/photos/lesions/bruising.jpg" alt="Turkey carcass breast with a small violet bruise, circled." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
+              <figcaption>Bruising (breast)</figcaption>
+            </figure>
+            <figure class="slot">
+              <img src="assets/photos/lesions/bruising-leg.jpg" alt="Turkey carcass leg with a large green-yellow bruise, circled." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
+              <figcaption>Bruising (leg)</figcaption>
             </figure>
             <figure class="slot">
               <img src="assets/photos/lesions/fecal.jpg" alt="Real photo of fecal contamination on a broiler carcass." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
@@ -133,10 +137,6 @@
             <figure class="slot">
               <img src="assets/photos/lesions/bile.jpg" alt="Real photo of bile contamination on a broiler carcass." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
               <figcaption>Bile contamination</figcaption>
-            </figure>
-            <figure class="slot">
-              <img src="assets/photos/lesions/hemorrhage.jpg" alt="Real photo of hemorrhage on a broiler carcass." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
-              <figcaption>Hemorrhage</figcaption>
             </figure>
             </div>
             <p>An object detection model localizes (bounding boxes) and classifies visible defects.</p>
@@ -185,7 +185,7 @@
         </div>
       </div>
 
-      <p class="photo-note">Line photo: reference photo from a commercial broiler slaughter line in Vietnam (people and company names removed). <a href="assets/PoultryGuard_workflow.png">Poster version of the workflow (illustration)</a>.</p>
+      <p class="photo-note">Line photo: reference photo from a commercial broiler slaughter line in Vietnam (people and company names removed). Bruise photos: <strong>turkey</strong> carcasses, cropped and manually annotated by the PoultryGuard AI team (circles are not AI output), from Raederscheidt, L., Kaufmann, F., Spindler, B., Kemper, N., &amp; Andersson, R. (2024), <em>Frontiers in Animal Science</em>, <a href="https://doi.org/10.3389/fanim.2024.1451488">https://doi.org/10.3389/fanim.2024.1451488</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="assets/PoultryGuard_workflow.png">Poster version of the workflow (illustration)</a>.</p>
 
       <aside class="callout" aria-label="Key principle">
         <p><strong>AI supports, the inspector decides.</strong> PoultryGuard AI is a decision-support tool, not a replacement for veterinary inspection.</p>
