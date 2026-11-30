@@ -64,7 +64,12 @@ a:hover { color: #5e140d; }
 
 /* ---------- Header band ---------- */
 .site-header {
-  background: var(--red);
+  background-color: var(--red);
+  background-image:
+    linear-gradient(100deg, rgba(139, 30, 20, .97) 0%, rgba(139, 30, 20, .9) 50%, rgba(110, 22, 14, .72) 100%),
+    url("assets/photos/line-3-eviscerated.jpg");
+  background-size: cover;
+  background-position: center 40%;
   color: #fff;
   padding: 2rem 0 1.75rem;
 }
@@ -156,6 +161,57 @@ main { padding-top: 1.25rem; padding-bottom: 1rem; }
 .card li { margin-bottom: .35rem; }
 
 .problem-list li::marker { color: var(--red); }
+
+/* ---------- Slaughter-line photo gallery ---------- */
+.line-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin: 1rem 0 .5rem;
+}
+.line-photo {
+  flex: 1 1 calc(50% - .6rem);   /* 2 per row on phones */
+  margin: 0;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #2b211d;
+}
+.line-photo a { display: block; }
+.line-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.line-photo figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 1.6rem .6rem .5rem;
+  background: linear-gradient(transparent, rgba(30, 18, 14, .88));
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.line-photo figcaption em { font-weight: 400; color: #ffd9a0; }
+.line-num {
+  display: inline-block;
+  width: 1.4rem; height: 1.4rem;
+  margin-right: .3rem;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--text);
+  text-align: center;
+  line-height: 1.4rem;
+  font-size: .8rem;
+}
+.line-photo-key { outline: 3px solid var(--orange); outline-offset: -3px; }
+.line-photo-key .line-num { background: #fff; color: var(--red); }
+.photo-note {
+  font-size: .85rem;
+  color: var(--muted);
+  font-style: italic;
+}
 
 /* ---------- Workflow figure ---------- */
 .workflow { margin: 0 0 1.25rem; }
@@ -376,6 +432,11 @@ main { padding-top: 1.25rem; padding-bottom: 1rem; }
   .problem-list strong { display: block; color: var(--red); }
 
   .step { flex: 1 1 calc(33.333% - .75rem); }
+
+  /* Slaughter line: 4 photos in one row, taller */
+  .line-photo { flex: 1 1 calc(25% - .6rem); }
+  .line-photo img { aspect-ratio: 3 / 4; }
+  .line-photo figcaption { font-size: .95rem; }
 
   .workflow { max-width: 960px; margin-left: auto; margin-right: auto; }
 
