@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="C-Inspect AI">
   <meta property="og:description" content="Real-time broiler carcass inspection and veterinary decision support (concept stage): AI supports, the inspector decides.">
-  <meta property="og:image" content="https://Khang68951.github.io/poultryguard-ai/assets/PoultryGuard_workflow.png">
+  <meta property="og:image" content="https://Khang68951.github.io/poultryguard-ai/assets/C-Inspect_workflow.jpg">
   <meta property="og:url" content="https://Khang68951.github.io/poultryguard-ai/">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -100,91 +100,21 @@
     <section id="framework" class="card" aria-labelledby="framework-title">
       <h2 id="framework-title">Technical Framework</h2>
 
-      <p class="flow-intro">How the proposed system is designed to work on the line. Photos are real; the AI steps describe planned functions, not existing results.</p>
+      <figure class="workflow">
+        <a href="assets/C-Inspect_workflow.jpg" title="Open full-size image">
+          <img src="assets/C-Inspect_workflow.jpg" width="1448" height="1125" decoding="async"
+               alt="C-Inspect AI workflow. Image Acquisition: a line-mounted camera captures every carcass in real time on the slaughter line. Model 1, lesion-level detection: example photos with boxes marking bruising, fecal contamination and bile contamination. Model 2, carcass-level assessment: a carcass with reference appearance next to one with abnormal colour. AI Decision Support proposes Pass, Trim or Condemn, followed by Veterinary Verification, where inspectors make the final decision, and Digital Inspection Records traceable by batch and farm.">
+        </a>
+        <figcaption>Proposed C-Inspect AI workflow. Reference photos: Aviagen (2014). Boxes are illustrative, not model outputs. Tap the image to open it full size.</figcaption>
+      </figure>
 
-      <!-- Real lesion photos: put files with EXACTLY these names in assets/photos/lesions/
-           (bruising.jpg, bruising-leg.jpg, fecal.jpg, bile.jpg, carcass-normal.jpg, carcass-abnormal.jpg).
-           A missing file shows a "Real photo to be added" tile automatically. -->
-      <div class="flow">
-
-        <div class="flow-step flow-acq">
-          <div class="flow-head"><span class="flow-num">1</span><h3>Image Acquisition</h3></div>
-          <div class="flow-media">
-            <img src="assets/photos/line-3-eviscerated.jpg" width="1200" height="896" decoding="async" alt="Eviscerated broiler carcasses hanging from shackles on the slaughter line.">
-            <span class="cam-badge" aria-hidden="true">&#128247; Proposed camera</span>
-          </div>
-          <p>Line-mounted cameras capture each carcass on the slaughter line.</p>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true"></div>
-
-        <div class="flow-models">
-          <div class="flow-step">
-            <div class="flow-head"><span class="flow-num">2</span><h3>Model 1: Lesion-level detection</h3></div>
-            <div class="slots">
-            <figure class="slot">
-              <img src="assets/photos/lesions/bruising.jpg" alt="Turkey carcass breast with a small violet bruise, circled." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
-              <figcaption>Bruising (breast)</figcaption>
-            </figure>
-            <figure class="slot">
-              <img src="assets/photos/lesions/bruising-leg.jpg" alt="Turkey carcass leg with a large green-yellow bruise, circled." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
-              <figcaption>Bruising (leg)</figcaption>
-            </figure>
-            <figure class="slot">
-              <img src="assets/photos/lesions/fecal.jpg" alt="Chicken carcass breast with four experimentally applied fecal spots, each circled." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
-              <figcaption>Fecal contamination <em>(experimental)</em></figcaption>
-            </figure>
-            <figure class="slot">
-              <img src="assets/photos/lesions/bile.jpg" alt="Real photo of bile contamination on a broiler carcass." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
-              <figcaption>Bile contamination</figcaption>
-            </figure>
-            </div>
-            <ul>
-              <li>Detects and localizes visible contamination (feces, bile, ingesta).</li>
-              <li>Classifies gross lesions (bruising, hemorrhage, dermatitis).</li>
-            </ul>
-          </div>
-
-          <div class="flow-step">
-            <div class="flow-head"><span class="flow-num">3</span><h3>Model 2: Carcass-level assessment</h3></div>
-            <div class="slots slots-2">
-            <figure class="slot">
-              <img src="assets/photos/lesions/carcass-normal.jpg" alt="Whole broiler carcass hanging from a shackle against a dark background, ventral view." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
-              <figcaption>Whole carcass <em>(reference)</em></figcaption>
-            </figure>
-            <figure class="slot">
-              <img src="assets/photos/lesions/carcass-abnormal.jpg" alt="Close-up of chicken breast skin with a red-violet area of congestion, circled." decoding="async" onerror="this.parentNode.classList.add('slot-empty');this.remove()">
-              <figcaption>Abnormal colour <em>(breast congestion)</em></figcaption>
-            </figure>
-            </div>
-            <p>Evaluates the entire carcass for abnormal skin coloration.</p>
-          </div>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true"></div>
-
-        <div class="flow-decide">
-          <div class="flow-step">
-            <div class="flow-head"><span class="flow-num">4</span><h3>Veterinary Decision Support</h3></div>
-            <p>Suggests inspection outcomes:</p>
-            <ul class="chips" aria-label="Possible suggested decisions">
-              <li class="chip chip-pass">&#10003; PASS</li>
-              <li class="chip chip-trim">&#9986; TRIM</li>
-              <li class="chip chip-condemn">&#10005; CONDEMN</li>
-            </ul>
-          </div>
-          <div class="flow-step">
-            <div class="flow-head"><span class="flow-num">5</span><h3>Veterinary Verification &amp; Digital Records</h3></div>
-            <div class="flow-icons" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="44" height="44"><circle cx="20" cy="15" r="8" fill="none" stroke="#3b2f2a" stroke-width="3"/><path d="M5 40c2-9 9-13 15-13s10 2 13 6" fill="none" stroke="#3b2f2a" stroke-width="3" stroke-linecap="round"/><path d="M30 36l5 5 10-11" fill="none" stroke="#2e7d6b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <svg viewBox="0 0 48 48" width="44" height="44"><ellipse cx="24" cy="11" rx="14" ry="5" fill="none" stroke="#3b2f2a" stroke-width="3"/><path d="M10 11v26c0 3 6 5 14 5s14-2 14-5V11M10 20c0 3 6 5 14 5s14-2 14-5M10 29c0 3 6 5 14 5s14-2 14-5" fill="none" stroke="#3b2f2a" stroke-width="3"/></svg>
-            </div>
-            <p>Provides alerts for veterinary verification: inspectors confirm or override every suggestion (human-in-the-loop). Inspection results are recorded digitally.</p>
-          </div>
-        </div>
-      </div>
-
-      <p class="photo-note">Line photo: reference photo from a commercial broiler slaughter line in Vietnam (people and company names removed). Bruise photos: <strong>turkey</strong> carcasses, cropped and manually annotated by the C-Inspect AI team (circles are not AI output), from Raederscheidt, L., Kaufmann, F., Spindler, B., Kemper, N., &amp; Andersson, R. (2024), <em>Frontiers in Animal Science</em>, <a href="https://doi.org/10.3389/fanim.2024.1451488">https://doi.org/10.3389/fanim.2024.1451488</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Fecal photo: chicken carcass with fecal material applied in a laboratory experiment, cropped and manually annotated, from Seo, Y., Lee, H., Mo, C., Kim, M. S., Baek, I., Lee, J., &amp; Cho, B.-K. (2019), <em>Sensors, 19</em>(16), 3483, <a href="https://doi.org/10.3390/s19163483">https://doi.org/10.3390/s19163483</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Whole-carcass photo: cropped from Hua, T., Zou, P., Zhang, A., Chen, R., Bai, H., Zhao, W., Fan, Q., &amp; Chang, G. (2026), <em>Animals, 16</em>(3), 410, <a href="https://doi.org/10.3390/ani16030410">https://doi.org/10.3390/ani16030410</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Breast congestion photo: cropped and manually annotated from Duan, L., Bao, J., Yang, H., Gao, L., Zhang, X., Li, S., &amp; Wang, H. (2024), <em>Foods, 13</em>(23), 3745, <a href="https://doi.org/10.3390/foods13233745">https://doi.org/10.3390/foods13233745</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="assets/PoultryGuard_workflow.png">Poster version of the workflow (illustration)</a>.</p>
+      <ol class="steps">
+        <li><strong>Image Acquisition:</strong> line-mounted cameras capture every carcass in real time.</li>
+        <li><strong>Model 1, lesion-level detection:</strong> detects and localizes visible contamination (feces, bile, ingesta) and classifies gross lesions (bruising, hemorrhage, dermatitis).</li>
+        <li><strong>Model 2, carcass-level assessment:</strong> evaluates the entire carcass for abnormal skin coloration.</li>
+        <li><strong>Veterinary Decision Support:</strong> suggests inspection outcomes (Pass / Trim / Condemn) and provides alerts for veterinary verification.</li>
+        <li><strong>Veterinary Verification &amp; Digital Records:</strong> inspectors make the final decision; inspection results are recorded digitally.</li>
+      </ol>
 
       <aside class="callout" aria-label="Key principle">
         <p><strong>AI supports, the inspector decides.</strong> C-Inspect AI is a decision-support tool, not a replacement for veterinary inspection.</p>

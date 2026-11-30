@@ -40,25 +40,6 @@ Sửa `index.html`, rồi **chạy lại đúng dòng lệnh ở trên**. Lệnh
 
 ---
 
-## Thêm ảnh bệnh tích thật vào sơ đồ workflow
-
-Sơ đồ ở mục **Technical Framework** có 6 ô ảnh thật. Hai ô vết bầm đã có ảnh; muốn thay bằng ảnh gà thịt thì chép đè file cùng tên (nhớ sửa dòng ghi nguồn dưới sơ đồ trong `index.html`). Chỉ cần chép ảnh (định dạng **.jpg**) vào thư mục `assets/photos/lesions/` với **đúng tên file** dưới đây, không phải sửa code:
-
-| Tên file | Ô hiển thị |
-|---|---|
-| `bruising.jpg` | Model 1: Bruising (breast), **đã có** ảnh thân thịt gà tây (CC BY 4.0) |
-| `fecal.jpg` | Model 1: Fecal contamination, **đã có** ảnh thí nghiệm (Sensors 2019, CC BY 4.0) |
-| `bile.jpg` | Model 1: Bile contamination (nhiễm mật) |
-| `bruising-leg.jpg` | Model 1: Bruising (leg), **đã có** ảnh thân thịt gà tây (CC BY 4.0) |
-| `carcass-normal.jpg` | Model 2: Whole carcass, **đã có** (Animals 2026, CC BY 4.0) |
-| `carcass-abnormal.jpg` | Model 2: Abnormal colour (breast congestion), **đã có** (Foods 2024, CC BY 4.0) |
-
-Ô nào chưa có ảnh sẽ tự hiện khung "Real photo to be added". Chép xong thì chạy lại lệnh deploy.
-
-⚠️ Chỉ dùng ảnh **được phép đăng** (ảnh của thầy, ảnh tự chụp, hoặc ảnh có giấy phép cho dùng lại) và che mặt người, tên cơ sở nếu có. Nên giữ ảnh ngang (tỉ lệ khoảng 4:3), rộng khoảng 800–1200 px.
-
----
-
 ## Danh sách kiểm tra cuối cùng
 
 - [ ] Mở trang web trên **điện thoại**, kiểm tra hiển thị và bấm thử thanh menu.

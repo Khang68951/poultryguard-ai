@@ -15,7 +15,7 @@ import time
 import webbrowser
 from pathlib import Path
 
-REPO = "poultryguard-ai"
+REPO = "poultryguard-ai"  # keep: the printed QR code points to this URL
 PLACEHOLDER = "__SITE_URL__"
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -106,8 +106,9 @@ def main():
     step("4/7 Điền địa chỉ trang web vào index.html")
     index = ROOT / "index.html"
     html = index.read_text(encoding="utf-8")
-    if PLACEHOLDER in html:
-        index.write_text(html.replace(PLACEHOLDER, site_url), encoding="utf-8", newline="")
+    new_html = html.replace(PLACEHOLDER, site_url)
+    if new_html != html:
+        index.write_text(new_html, encoding="utf-8", newline="")
         ok(f"đã điền {site_url}")
     else:
         print("Đã điền từ trước, bỏ qua.")
