@@ -180,7 +180,7 @@ main { padding-top: 1.25rem; padding-bottom: 1rem; }
 .line-photo a { display: block; }
 .line-photo img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 .line-photo figcaption {
@@ -213,43 +213,24 @@ main { padding-top: 1.25rem; padding-bottom: 1rem; }
   font-style: italic;
 }
 
-/* ---------- Workflow figure ---------- */
-.workflow { margin: 0 0 1.25rem; }
-.workflow a {
-  display: block;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.workflow figcaption {
-  margin-top: .5rem;
-  font-size: .88rem;
-  color: var(--muted);
-  font-style: italic;
-}
-
-/* ---------- Numbered step cards ---------- */
-.steps {
-  list-style: none;
-  counter-reset: step;
-  padding: 0 !important;
-  margin: 0 0 1rem;
-}
-.step {
-  counter-increment: step;
-  position: relative;
+/* ---------- Workflow (HTML flow diagram with real photos) ---------- */
+.flow-intro { font-size: .92rem; color: var(--muted); }
+.flow { display: flex; flex-direction: column; gap: 0; margin: .75rem 0 .5rem; }
+.flow-models, .flow-decide { display: flex; flex-direction: column; gap: .75rem; }
+.flow-step {
   background: var(--cream);
-  border-radius: 10px;
-  padding: .9rem 1rem .6rem 3.4rem;
-  margin-bottom: .75rem !important;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .9rem 1rem .4rem;
+  min-width: 0;
 }
-.step::before {
-  content: counter(step);
-  position: absolute;
-  left: .9rem;
-  top: .9rem;
-  width: 1.8rem;
-  height: 1.8rem;
+.flow-step p { font-size: .95rem; }
+.flow-step ul { padding-left: 1.1rem; font-size: .95rem; }
+.flow-head { display: flex; align-items: center; gap: .55rem; margin-bottom: .6rem; }
+.flow-head h3 { margin: 0 !important; color: var(--red) !important; font-size: 1.05rem; }
+.flow-num {
+  flex: 0 0 auto;
+  width: 1.8rem; height: 1.8rem;
   border-radius: 50%;
   background: var(--red);
   color: #fff;
@@ -258,8 +239,83 @@ main { padding-top: 1.25rem; padding-bottom: 1rem; }
   line-height: 1.8rem;
   text-align: center;
 }
-.step h3 { margin-top: 0; color: var(--red); }
-.step ul { padding-left: 1.1rem; }
+.flow-arrow {
+  align-self: center;
+  width: 0; height: 0;
+  margin: .45rem 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 13px solid var(--red);
+}
+.flow-media {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: .6rem;
+}
+.flow-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.cam-badge {
+  position: absolute;
+  right: .5rem; top: .5rem;
+  background: var(--red);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+}
+
+/* photo slots for real lesion photos */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  margin-bottom: .6rem;
+}
+.slot {
+  margin: 0;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #2b211d;
+  aspect-ratio: 4 / 3;
+}
+.slot img { width: 100%; height: 100%; object-fit: cover; }
+.slot figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 1rem .5rem .35rem;
+  background: linear-gradient(transparent, rgba(30, 18, 14, .85));
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.slot.slot-empty {
+  background: #fff;
+  border: 2px dashed #d9c3b0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: .4rem;
+}
+.slot.slot-empty::before {
+  content: "Real photo to be added";
+  font-size: .72rem;
+  color: var(--muted);
+  font-style: italic;
+  order: 2;
+}
+.slot.slot-empty figcaption {
+  position: static;
+  background: none;
+  color: var(--red);
+  padding: 0 0 .15rem;
+  font-size: .85rem;
+}
+.flow-icons { display: flex; gap: .75rem; margin-bottom: .4rem; }
 
 .chips {
   list-style: none;
@@ -393,17 +449,10 @@ main { padding-top: 1.25rem; padding-bottom: 1rem; }
   .site-nav ul { justify-content: center; }
 }
 
-/* Tablet: step cards in 2 columns */
+/* Tablet: models and decision steps side by side */
 @media (min-width: 700px) {
-  .steps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .75rem;
-  }
-  .step {
-    flex: 1 1 calc(50% - .75rem);
-    margin-bottom: 0 !important;
-  }
+  .flow-models, .flow-decide { flex-direction: row; align-items: stretch; }
+  .flow-models > .flow-step, .flow-decide > .flow-step { flex: 1 1 0; }
 }
 
 /* Desktop: wider content, 3-column steps, side-by-side blocks */
@@ -431,14 +480,19 @@ main { padding-top: 1.25rem; padding-bottom: 1rem; }
   }
   .problem-list strong { display: block; color: var(--red); }
 
-  .step { flex: 1 1 calc(33.333% - .75rem); }
-
   /* Slaughter line: 4 photos in one row, taller */
   .line-photo { flex: 1 1 calc(25% - .6rem); }
-  .line-photo img { aspect-ratio: 3 / 4; }
+  .line-photo img { aspect-ratio: 4 / 3; }
   .line-photo figcaption { font-size: .95rem; }
 
-  .workflow { max-width: 960px; margin-left: auto; margin-right: auto; }
+  /* Workflow: acquisition photo beside its text; lesion slots 4 across */
+  .flow-acq { display: grid; grid-template-columns: 320px 1fr; gap: 0 1.25rem; align-items: center; }
+  .flow-acq > p { font-size: 1.05rem; }
+  .flow-acq .flow-head { grid-column: 1 / -1; }
+  .flow-acq .flow-media { margin-bottom: .6rem; }
+  .flow-models > .flow-step:first-child { flex: 2 1 0; }
+  .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .slots-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* Roadmap: timeline left, scalability right */
   .roadmap-grid {

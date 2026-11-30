@@ -40,6 +40,25 @@ Sửa `index.html`, rồi **chạy lại đúng dòng lệnh ở trên**. Lệnh
 
 ---
 
+## Thêm ảnh bệnh tích thật vào sơ đồ workflow
+
+Sơ đồ ở mục **Technical Framework** có 6 ô chờ ảnh thật. Chỉ cần chép ảnh (định dạng **.jpg**) vào thư mục `assets/photos/lesions/` với **đúng tên file** dưới đây, không phải sửa code:
+
+| Tên file | Ô hiển thị |
+|---|---|
+| `bruising.jpg` | Model 1: Bruising (bầm dập) |
+| `fecal.jpg` | Model 1: Fecal contamination (nhiễm phân) |
+| `bile.jpg` | Model 1: Bile contamination (nhiễm mật) |
+| `hemorrhage.jpg` | Model 1: Hemorrhage (xuất huyết) |
+| `carcass-normal.jpg` | Model 2: Normal colour (thân thịt màu bình thường) |
+| `carcass-abnormal.jpg` | Model 2: Abnormal colour (thân thịt màu bất thường) |
+
+Ô nào chưa có ảnh sẽ tự hiện khung "Real photo to be added". Chép xong thì chạy lại lệnh deploy.
+
+⚠️ Chỉ dùng ảnh **được phép đăng** (ảnh của thầy, ảnh tự chụp, hoặc ảnh có giấy phép cho dùng lại) và che mặt người, tên cơ sở nếu có. Nên giữ ảnh ngang (tỉ lệ khoảng 4:3), rộng khoảng 800–1200 px.
+
+---
+
 ## Danh sách kiểm tra cuối cùng
 
 - [ ] Mở trang web trên **điện thoại**, kiểm tra hiển thị và bấm thử thanh menu.
