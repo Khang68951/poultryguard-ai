@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoultryGuard AI: AI-assisted post-mortem inspection of broiler carcasses</title>
+  <meta name="description" content="PoultryGuard AI is a proposed, concept-stage system combining line-mounted cameras and deep learning to support veterinary post-mortem inspection of broiler carcasses for food safety.">
+  <meta name="theme-color" content="#8B1E14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PoultryGuard AI">
+  <meta property="og:description" content="A proposed AI-assisted post-mortem inspection concept for broiler carcasses: AI supports, the inspector decides.">
+  <meta property="og:image" content="https://Khang68951.github.io/poultryguard-ai/assets/PoultryGuard_workflow.png">
+  <meta property="og:url" content="https://Khang68951.github.io/poultryguard-ai/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Digital Animal Health and Production Challenge 2026</p>
+      <h1>PoultryGuard AI</h1>
+      <p class="subtitle">AI-assisted post-mortem inspection of broiler carcasses for food safety</p>
+      <p class="stage-badge">Concept stage: proposed system</p>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Sections">
+    <ul class="wrap">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#framework">Framework</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#references">References</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="wrap">
+
+    <!-- ============ 1. PROJECT SUMMARY ============ -->
+    <section id="summary" class="card" aria-labelledby="summary-title">
+      <h2 id="summary-title">Project Summary</h2>
+      <p>PoultryGuard AI is a proposed system that combines line-mounted cameras with two deep learning models to support real-time post-mortem inspection of broiler carcasses. It is designed to help veterinary inspectors detect visible contamination and gross lesions more consistently, while keeping the final decision in human hands and creating digital inspection records.</p>
+
+      <h3>The problem</h3>
+      <ul class="problem-list">
+        <li><strong>Limited inspection efficiency:</strong> short inspection times and reliance on manual visual assessment limit detection accuracy and consistency.</li>
+        <li><strong>Undetected abnormalities:</strong> visible contamination, bruising and other gross lesions may remain undetected.</li>
+        <li><strong>Food safety risks:</strong> residual contamination may contribute to cross-contamination, threatening food safety and public health.</li>
+      </ul>
+    </section>
+
+    <!-- ============ 2. TECHNICAL FRAMEWORK ============ -->
+    <section id="framework" class="card" aria-labelledby="framework-title">
+      <h2 id="framework-title">Technical Framework</h2>
+
+      <figure class="workflow">
+        <a href="assets/PoultryGuard_workflow.png" title="Open full-size image">
+          <img src="assets/PoultryGuard_workflow.png" width="1660" height="1200" decoding="async"
+               alt="Conceptual workflow diagram. Step 1, Image Acquisition: line-mounted cameras capture each carcass on the slaughter line. Step 2, Model 1, lesion-level detection: boxes mark bruising, fecal and bile contamination on carcasses. Step 3, Model 2, carcass-level assessment: whole carcasses labelled normal or abnormal color. Step 4, AI Decision Support: a proposed recommendation of Pass, Trim or Condemn. Step 5, Veterinary Verification, where inspectors make the final decision, followed by Digital Inspection Records traceable by batch and farm.">
+        </a>
+        <figcaption>Proposed PoultryGuard AI workflow (conceptual illustration). Tap the image to open it full size.</figcaption>
+      </figure>
+
+      <ol class="steps">
+        <li class="step">
+          <h3>Image Acquisition</h3>
+          <p>Line-mounted cameras capture each carcass on the slaughter line.</p>
+        </li>
+        <li class="step">
+          <h3>Model 1: Lesion-level detection</h3>
+          <p>An object detection model localizes (bounding boxes) and classifies visible defects.</p>
+          <ul>
+            <li><strong>Food safety:</strong> fecal, bile and ingesta contamination.</li>
+            <li><strong>Gross lesions:</strong> bruising, hemorrhage, dermatitis, abnormal discoloration.</li>
+          </ul>
+        </li>
+        <li class="step">
+          <h3>Model 2: Carcass-level assessment</h3>
+          <p>A classification model evaluates the whole carcass for general signs such as skin pallor or abnormal coloration.</p>
+        </li>
+        <li class="step">
+          <h3>AI Decision Support</h3>
+          <p>Outputs of both models are combined into a suggested decision:</p>
+          <ul class="chips" aria-label="Possible suggested decisions">
+            <li class="chip chip-pass">PASS</li>
+            <li class="chip chip-trim">TRIM</li>
+            <li class="chip chip-condemn">CONDEMN</li>
+          </ul>
+        </li>
+        <li class="step">
+          <h3>Veterinary Verification &amp; Digital Records</h3>
+          <p>Inspectors confirm or override every suggestion (human-in-the-loop). Results are stored digitally and are traceable by batch and farm of origin.</p>
+        </li>
+      </ol>
+
+      <aside class="callout" aria-label="Key principle">
+        <p><strong>AI supports, the inspector decides.</strong> PoultryGuard AI is a decision-support tool, not a replacement for veterinary inspection.</p>
+      </aside>
+    </section>
+
+    <!-- ============ 3. DEVELOPMENT ROADMAP ============ -->
+    <section id="roadmap" class="card" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title">Development Roadmap</h2>
+
+      <div class="roadmap-grid">
+      <div class="roadmap-main">
+      <ol class="timeline">
+        <li>
+          <span class="phase">Phase 1</span>
+          <h3>Data collection &amp; annotation</h3>
+          <p>Collect carcass images at partner slaughterhouses; annotate lesions (bounding boxes) and whole-carcass labels with veterinary experts.</p>
+        </li>
+        <li>
+          <span class="phase">Phase 2</span>
+          <h3>Model development</h3>
+          <p>Train and compare object detection and classification models; evaluate them with standard metrics (precision, recall, mAP).</p>
+        </li>
+        <li>
+          <span class="phase">Phase 3</span>
+          <h3>Pilot validation</h3>
+          <p>Run the system alongside veterinary inspectors on a live line; compare AI suggestions with inspector decisions.</p>
+        </li>
+        <li>
+          <span class="phase">Phase 4</span>
+          <h3>Scale-up</h3>
+          <p>Adapt to different slaughterhouse scales (including small facilities in Vietnam), extend to other species (e.g. pigs) and to welfare assessment, and link records to One Health surveillance.</p>
+        </li>
+      </ol>
+      </div>
+
+      <div class="roadmap-side">
+      <h3>Scalability &amp; Country Relevance</h3>
+      <ul class="check-list">
+        <li>Adaptable to different slaughterhouse scales.</li>
+        <li>Expandable to other species and to welfare assessment.</li>
+        <li>Addresses inspection gaps in Vietnamese slaughterhouses, particularly small-scale facilities.</li>
+        <li>Improves veterinary inspection efficiency and consistency.</li>
+        <li>Strengthens food safety, One Health surveillance and digital transformation.</li>
+      </ul>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. REFERENCES ============ -->
+    <section id="references" class="card" aria-labelledby="references-title">
+      <h2 id="references-title">References</h2>
+      <!--
+        NOTE FOR THE AUTHORS (not shown on the page):
+        - Use APA style: Authors (Year). Title. Journal, Volume(Issue), pages. https://doi.org/...
+        - Only add papers you have opened and read yourself, and whose DOI resolves at https://doi.org/.
+        - Do NOT paste references generated by AI tools without checking them; they are often fake.
+        - To add a reference later, add a new <li class="ref"> in the same format.
+        Refs 1-5: metadata from Crossref for each DOI. Ref 6: metadata from the CGSpace
+        record (no DOI found; handle link kept).
+      -->
+      <ol class="refs">
+        <li class="ref">Törmä, K., Lundén, J., Kaukonen, E., Fredriksson-Ahomaa, M., &amp; Laukkanen-Ninios, R. (2021). Prerequisites of inspection conditions for uniform post-mortem inspection in broiler chicken slaughterhouses in Finland. <em>Food Control, 130</em>, Article 108384. <a href="https://doi.org/10.1016/j.foodcont.2021.108384">https://doi.org/10.1016/j.foodcont.2021.108384</a></li>
+        <li class="ref">Törmä, K., Kaukonen, E., Lundén, J., Fredriksson-Ahomaa, M., &amp; Laukkanen-Ninios, R. (2024). Visible hygienic quality of broiler chicken carcasses and the impact on quality of a change to post-mortem inspection. <em>Food Control, 156</em>, Article 110120. <a href="https://doi.org/10.1016/j.foodcont.2023.110120">https://doi.org/10.1016/j.foodcont.2023.110120</a></li>
+        <li class="ref">Sandberg, M., Ghidini, S., Alban, L., Capobianco Dondona, A., Blagojevic, B., Bouwknegt, M., Lipman, L., Seidelin Dam, J., Nastasijevic, I., &amp; Antic, D. (2023). Applications of computer vision systems for meat safety assurance in abattoirs: A systematic review. <em>Food Control, 150</em>, Article 109768. <a href="https://doi.org/10.1016/j.foodcont.2023.109768">https://doi.org/10.1016/j.foodcont.2023.109768</a></li>
+        <li class="ref">Tran, M., Truong, S., Fernandes, A. F. A., Kidd, M. T., &amp; Le, N. (2024). CarcassFormer: An end-to-end transformer-based framework for simultaneous localization, segmentation and classification of poultry carcass defect. <em>Poultry Science, 103</em>(8), Article 103765. <a href="https://doi.org/10.1016/j.psj.2024.103765">https://doi.org/10.1016/j.psj.2024.103765</a></li>
+        <li class="ref">Xin, C., Hoang, T. T., Truong, D. Q., Tran, N. T., Pham, H. T. T., Dang, S. T. T., Luu, H. Q., Le, N. T. H., Butt, S., Tran, H. T. T., Seow, K., Hennessey, M., Lehri, B., Lam, C. T. A., Gerber, P. F., Conway, P. L., Stabler, R. A., Blake, D., Tomley, F., … Conan, A. (2025). Prevalence of <em>Campylobacter</em> and non-typhoidal <em>Salmonella</em> along broiler chicken production and distribution networks, Northern Vietnam. <em>PLOS Neglected Tropical Diseases, 19</em>(11), e0013615. <a href="https://doi.org/10.1371/journal.pntd.0013615">https://doi.org/10.1371/journal.pntd.0013615</a></li>
+        <li class="ref">Nguyen Viet Khong, Pham Thi Ngoc, Dinh Xuan Tung, Lapar, M. L., Unger, F., Nguyen Viet Hung, Pham Duc Phuc, Pham Thi Nga, &amp; Gilbert, J. (2012). Hygienic practices and microbial contamination of small-scale poultry slaughter houses at peri-urban areas of Hanoi, Vietnam. <em>Agriculture and Rural Development, 12</em>(2), 60–67. <a href="https://hdl.handle.net/10568/27762">https://hdl.handle.net/10568/27762</a></li>
+      </ol>
+    </section>
+
+    <!-- ============ 5. TEAM & CONTACT ============ -->
+    <section id="contact" class="card" aria-labelledby="contact-title">
+      <h2 id="contact-title">Team &amp; Contact</h2>
+      <dl class="contact">
+        <dt>Authors</dt>
+        <dd>Pham Ngoc Anh, Bui Hoang Nguyen Khang</dd>
+        <dt>Email</dt>
+        <dd><a href="mailto:phamngocanh006.work@gmail.com">phamngocanh006.work@gmail.com</a></dd>
+      </dl>
+      <p>We welcome collaboration with slaughterhouses, veterinary authorities and research partners interested in piloting PoultryGuard AI.</p>
+
+      <!--
+        OPTIONAL: "Interested in collaborating?" button.
+        1. Create a Google Form and copy its share link (https://forms.gle/...).
+        2. Uncomment the block below and paste the link into href.
+
+      <p><a class="button" href="https://forms.gle/REPLACE_ME" rel="noopener">Interested in collaborating?</a></p>
+      -->
+    </section>
+
+    <p class="back-top"><a href="#top">↑ Back to top</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Presented at the ICT4Health Closing Workshop · 9 December 2026 · Melia Hanoi Hotel, Hanoi</p>
+      <p class="muted">Concept-stage project. Illustrations are conceptual.</p>
+    </div>
+  </footer>
+</body>
+</html>
